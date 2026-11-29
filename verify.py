@@ -160,6 +160,11 @@ def impact(rows):
 
 def verify():
     archive = json.loads((HERE / "reference.json").read_bytes())
+    protocol_dir = HERE / "protocol"
+    freeze = json.loads((protocol_dir / "freeze.json").read_bytes())
+    protocol = (protocol_dir / "PROTOCOLE.md.txt").read_bytes()
+    require(sha256(protocol).hexdigest() == freeze["protocol"]["sha256"],
+            "Protocol SHA-256 differs from the approved study record")
     reducers = {"rq1": detection, "rq2": false_openings, "rq3": ablation, "rq4": impact}
     summaries = {question + ".csv" for question in reducers}
     names = summaries | SUPPORT
@@ -202,6 +207,7 @@ if __name__ == "__main__":
     except (OSError, ValueError, KeyError, csv.Error) as exc:
         sys.exit(f"Verification failed: {exc}")
     print("Verified 24 CSV files from runs 1, 2, and 4 and all four RQ summaries.")
+    print("Verified the protocol against its recorded SHA-256.")
     print("Exploratory post hoc RQ3 sensitivity at fixed exposure prevalence:")
     for r in results:
         print(f"Run {r['lot']}: median AP higher in {r['median_higher']}/{r['placements']} placements, "

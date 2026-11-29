@@ -1,0 +1,79 @@
+{
+  "study_id": "local-four-lots-rq1-rq4",
+  "study_split": "test",
+  "freeze_id": "mvp-local-rq-v1",
+  "frozen_at_utc": "2026-11-28T10:26:23.059637Z",
+  "source_manifest_sha256": "fdf941d77bcce3f27ff5b277a6e5136dc8005b32a534317c36938ab29e0bbadb",
+  "binding_sha256": "cccca03f9e3b2237363d105fb7fe607a1256496103673c1e3d4e34a64bea9f56",
+  "git_base_commit": "bbfe112c5c4ff637b28b72ece6824ba3813beeb5",
+  "archive": {
+    "sha256": "0b6f030683309005026ae24089c5c7fce9ac6b7fe206668e5bf263c9c71794a2",
+    "bytes": 1709682,
+    "file_count": 235
+  },
+  "protocol": {
+    "file": "PROTOCOLE.md.txt",
+    "original_filename": "PROTOCOLE.md",
+    "sha256": "db9670cb3cdbfd78ed1a719e738b70d04d931fcc30d13860f72a29391e560732",
+    "approved_on": "2026-11-28",
+    "approval_timezone": "Europe/Paris",
+    "approval_status": "approved_for_four_local_lots",
+    "approval_record_sha256": "b11abfb6ff937b3c92205f42e2a2808778f92868ea5238e0abeaac5a7258888a"
+  },
+  "at_freeze": {
+    "physical_lots_started": 0,
+    "scientific_observations": 0
+  },
+  "training_source": "journal48-20261115-r3-c9",
+  "threshold_source": "journal48-20261117-r4-c10",
+  "refit": false,
+  "recalibrate": false,
+  "models": {
+    "rf": "journal_c10_rf_v2",
+    "if": "journal_c10_iforest_v2",
+    "availability_rf": "journal_c10_availability_rf_v2",
+    "rf_values": "journal_c10_rf_values_v2",
+    "if_median": "journal_c10_iforest_median_v2"
+  },
+  "thresholds": {
+    "rf_score": 0.9865102031100591,
+    "if_score": 0.2508432670243782,
+    "availability_rf_score": 0.5017244520394905,
+    "rf_values_score": 0.9865102031100589,
+    "if_median_score": 0.2508432670243782
+  },
+  "calibration": {
+    "recipe_id": "c10-service-normalized-v2",
+    "selection_phase": "L4",
+    "selection_file": "models/thresholds.json",
+    "selection_file_sha256": "fcdd25d5e1424ac07886aedd2c22698eb28b5cb9a6045939cd5d0c653b747dab",
+    "verification_phase": "L6",
+    "verification_file": "threshold_verification.json",
+    "verification_file_sha256": "2c7f2e1e50228eda05ed7b3ce060a7f0f0cab50a54f3baf058f283b081d883ae",
+    "verification_status": "verified",
+    "policy": {
+      "false_alerts_per_hour_per_service": 1,
+      "time_in_alert_fraction": 0.05
+    }
+  },
+  "enrollments": [
+    {
+      "lot_index": 1,
+      "native_run_id": "local-dev-20261128-110702",
+      "enrolled_at_utc": "2026-11-28T11:07:02.996305Z",
+      "enrollment_sha256": "8fcccae66150ee9c32670a91cc8db95a103f4b31b60553a527abf95a4610b2f9"
+    },
+    {
+      "lot_index": 2,
+      "native_run_id": "local-dev-20261128-192654",
+      "enrolled_at_utc": "2026-11-28T19:26:55.591487Z",
+      "enrollment_sha256": "d301a03986b54c0dd2140e02baa6f95285ba6702dc87a9bcac0b6f9f04e0993a"
+    },
+    {
+      "lot_index": 4,
+      "native_run_id": "local-dev-20261129-080835",
+      "enrolled_at_utc": "2026-11-29T08:08:38.831685Z",
+      "enrollment_sha256": "b6d62585b42616dd1f281e55422f951440abb3ab312945df3e9626954abb9c16"
+    }
+  ]
+}

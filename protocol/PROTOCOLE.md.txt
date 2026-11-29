@@ -1,0 +1,38 @@
+# Étude sur le MVP local après gel — fiche à valider
+
+**Décision du 28 novembre 2026.** RQ1 à RQ4 sont approuvées. La proposition ci-dessous fixe ce qui serait mesuré dans les nouveaux lots. Son statut est « en relecture ». Les performances du MVP après gel seront établies à partir de ces nouvelles sessions.
+
+## Plan proposé
+
+Quatre lots sur le même PC et trois services, avec les modèles, prétraitements et seuils C10 figés. Chaque lot prévoit 15 minutes de chauffe, 30 minutes de nominal, quatre créneaux de 25 minutes et 10 minutes d’export et de vérification. Durée prévue de 10 h 20 au total, hors pauses et préparation. Chaque scénario occupe une fois chaque position.
+
+| Lot | Ordre des créneaux |
+|---|---|
+| 1 | F1, F4, F6, N1 |
+| 2 | F4, N1, F1, F6 |
+| 3 | F6, F1, N1, F4 |
+| 4 | N1, F6, F4, F1 |
+
+F1 cible le CPU de `svc-01`, F4 supprime un pod de `svc-04`, F6 provoque un OOM du conteneur auxiliaire de `svc-06` et N1 suspend pendant 180 s la collecte CPU/mémoire de `svc-01` tout en maintenant les sondes HTTP. Les fenêtres durent 15 s et la mesure CPU porte sur les 60 s précédentes.
+
+## Décisions d’analyse proposées
+
+| Question | Unité et règle d'inclusion | Résultat prévu |
+|---|---|---|
+| RQ1 · Détection | Un épisode physique confirmé constitue une unité, y compris en cas d'abstention ou d'absence d'impact HTTP. Pour F1/F6, une nouvelle ouverture doit intervenir dans les 120 s et être déclenchée par une fenêtre exposée. Pour F4, la règle autorise une ouverture dans les 120 s après la suppression. Utiliser l’heure réelle d’émission et les bornes de l’action. | Par lot, scénario et modèle, indiquer qui détecte l’épisode (brut, politique avec abstention, les deux, aucun), le délai borné et les cas indéterminés. Une alerte préexistante ne compte pas comme nouvelle ouverture. |
+| RQ2 · Fausses alertes | Comparer les politiques sur exactement la même durée admissible de chaque service. Compter séparément le nominal dédié sans injection et les périodes N1 confirmées sur la cible. Exiger une référence HTTP normale et valide. Une abstention laisse cette durée au dénominateur. | Compter les ouvertures par heure de référence selon l’heure d’émission, publier aussi leurs nombres et durées bruts, la part du temps en alerte, la couverture des décisions et les secondes d’abstention. |
+| RQ3 · Données manquantes | Pour chaque paire de variantes, sélectionner les mêmes identités avec deux scores finis et temporellement valides. Première population proposée : fenêtres cibles d’exposition certaine et fenêtres du nominal dédié avec référence saine et absence d’injection documentée. Seconde population : ajouter les fenêtres N1 éligibles, HTTP normales, sur la cible. Conserver la provenance du négatif nominal dérivé du journal d’intervention et l’exposition brute d’origine. | Publier par paire et par lot le nombre de lignes exclues, le nombre d’expositions, la prévalence, la précision moyenne (AP) et l’écart d’AP. Si l’une des classes manque, indiquer « non estimable ». |
+| RQ4 · Impact HTTP | Aligner les références HTTP du service ciblé avec l’intervalle confirmé, en distinguant les chevauchements certains, possibles et le suivi de récupération. Pour F4, inscrire l’action ponctuelle et la récupération séparément. Dédupliquer les références par service et fenêtre. | Compter les fenêtres avec impact, normales ou inconnues. Conserver la règle indépendante de sonde : couverture au moins 143/150 et santé valide. Un taux d’échec supérieur à 1 % ou un p95 supérieur à 500 ms établit un impact. La conformité du p95 requiert au moins 100 réponses réussies. |
+
+**Ablations.** A1 compare, pour chaque modèle séparément, la décision brute et la décision soumise au contrôle de qualité, sur le même score et au même seuil. A2 compare RF complet à RF valeurs seules. A3 compare RF complet à RF indicateurs de disponibilité seuls. A4 compare IF avec imputation zéro à IF avec imputation médiane. A2 à A4 utilisent les scores des variantes existantes. Les labels d’exposition et d’impact servent à l’évaluation.
+
+**Interprétation et interruptions.** L’alerte s’ouvre sur un positif et se ferme sur deux négatifs consécutifs. Un inconnu rompt la série négative. L’état repart au début de chaque lot. Présenter les résultats lot par lot, avec toutes les expositions confirmées, les pertes de détection et les délais indéterminés. Proposer 95 % de couverture en nominal comme repère descriptif. Une coupure technique conserve son préfixe et ses épisodes confirmés avec leurs bornes. Toute correction ultérieure reçoit une nouvelle version. Les observations de qualification restent dans le registre de développement.
+
+## Passage de la validation au premier lot
+
+1. **Valider la présente fiche** et ses populations d'analyse, avant l’examen de nouvelles observations.
+2. **Vérifier hors mesure l’inscription au test** avec un essai à blanc sur données synthétiques. Le lanceur actuel réserve les identifiants natifs `local-dev-*` au développement. Le futur chemin expérimental doit lier à l'avance identité du lot de test, version, horodatage et preuves collectées, préserver l’identité native, et refuser toute inscription rétroactive. Contrôler qu’un lot ancien ou une inscription tardive est refusé et que l’export de test retrouve les mêmes observations que le journal de la session.
+3. **Enregistrer le gel horodaté** du MVP et du dispositif expérimental vérifié, y compris les sources hors Git, images, modèles, seuils, scénarios, configuration, version du code d’analyse et règles de traitement des interruptions. Vérifier les horloges, ressources et sondes avant la mesure.
+4. **Exécuter le premier lot enregistré** puis vérifier sauvegarde, correspondance des labels et scores, et nettoyage avant le lot suivant.
+
+Les [décisions validées](../protocol_decisions.json), le [protocole local d’origine](../prospective_local_20261120/PROTOCOL.md) et le [contrat des comparaisons C10](../../labels/journal48-20261117-r4-c10/models/analysis_contract.json) documentent l’origine de la proposition.
