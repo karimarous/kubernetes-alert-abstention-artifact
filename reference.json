@@ -964,6 +964,38 @@
       ]
     }
   ],
+  "rq3_sensitivity": [
+    {
+      "lot": 1,
+      "paired_windows": 387,
+      "exposed_windows": 27,
+      "replaced_windows": 12,
+      "placements": 109,
+      "median_higher": 109,
+      "min_delta_ap": 0.06141894,
+      "max_delta_ap": 0.06141894
+    },
+    {
+      "lot": 2,
+      "paired_windows": 387,
+      "exposed_windows": 27,
+      "replaced_windows": 12,
+      "placements": 109,
+      "median_higher": 109,
+      "min_delta_ap": 0.06257908,
+      "max_delta_ap": 0.06257987
+    },
+    {
+      "lot": 4,
+      "paired_windows": 387,
+      "exposed_windows": 27,
+      "replaced_windows": 12,
+      "placements": 109,
+      "median_higher": 109,
+      "min_delta_ap": 0.31320456,
+      "max_delta_ap": 0.31324241
+    }
+  ],
   "rq4": [
     {
       "scenario_id": "F1",
