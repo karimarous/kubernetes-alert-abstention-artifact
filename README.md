@@ -1,6 +1,8 @@
 # Experimental data and verification
 
-This artifact accompanies *Alert Abstention for Kubernetes Incident Detection under Incomplete CPU and Memory Telemetry*. It contains the 24 audited CSV exports from [run 1](tables/lot-01), [run 2](tables/lot-02), and [run 4](tables/lot-04). Each run covers 580 consecutive 15-second windows on three services, with three fault injections and one benign interruption of resource telemetry.
+This artifact accompanies *Alert Abstention for Kubernetes Incident Detection under Incomplete CPU and Memory Telemetry*. The primary study contributes 24 audited CSV exports from [run 1](tables/lot-01), [run 2](tables/lot-02), and [run 4](tables/lot-04). Each run covers 580 consecutive 15-second windows on three services, with three fault injections and one benign interruption of resource telemetry.
+
+The [crossed follow-up](crossed/) contributes four further tables and a separate verifier for the comparison of pod deletion and benign telemetry loss on two target services. Its four runs have their own identifiers and denominators.
 
 | Research question | Results per run | Supporting observations |
 | --- | --- | --- |

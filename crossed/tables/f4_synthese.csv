@@ -1,0 +1,7 @@
+resource_id,model,episodes,both,raw_only,qualified_only,neither,indeterminate,raw_detected,raw_not_detected,raw_indeterminate,raw_recall,raw_delay_n,raw_median_delay_lower_seconds,raw_median_delay_upper_seconds,qualified_detected,qualified_not_detected,qualified_indeterminate,qualified_recall,qualified_delay_n,qualified_median_delay_lower_seconds,qualified_median_delay_upper_seconds,recall_difference_qualified_minus_raw,paired_delay_n,median_paired_delay_difference_seconds
+lab/svc-01,rf_score,4,0,0,0,4,0,0,4,0,0.0,0,,,0,4,0,0.0,0,,,0.0,0,
+lab/svc-04,rf_score,4,0,0,0,4,0,0,4,0,0.0,0,,,0,4,0,0.0,0,,,0.0,0,
+all,rf_score,8,0,0,0,8,0,0,8,0,0.0,0,,,0,8,0,0.0,0,,,0.0,0,
+lab/svc-01,if_score,4,0,2,0,2,0,2,2,0,0.5,2,8.608431,9.140343999999999,0,4,0,0.0,0,,,-0.5,0,
+lab/svc-04,if_score,4,0,2,0,2,0,2,2,0,0.5,2,8.450728000000002,9.009735,0,4,0,0.0,0,,,-0.5,0,
+all,if_score,8,0,4,0,4,0,4,4,0,0.5,4,8.606347,9.140343999999999,0,8,0,0.0,0,,,-0.5,0,
