@@ -138,22 +138,48 @@ def verify_summary(details, published, keys, pooled, summarize):
     require(not groups, f"Missing summary rows: {list(groups)}")
 
 
+def verify_if_sensitivity(episodes, alerts):
+    # Published run-level results: threshold-only F4 detections and eligible N1 service-seconds.
+    by_run = {"1": (0, 360), "2": (0, 360), "3": (2, 345), "4": (2, 360)}
+    deletions = [row for row in episodes if row["model"] == "if_score"]
+    controls = [row for row in alerts if row["model"] == "if_score" and row["condition"] == N1]
+
+    def compare(label, runs):
+        f4 = f4_summary([row for row in deletions if row["lot_index"] in runs])
+        n1 = alert_summary([row for row in controls if row["lot_index"] in runs])
+        n = f4["episodes"]
+        hits = f4["raw_detected"], f4["qualified_detected"]
+        require(f4["indeterminate"] == 0, f"{label}: indeterminate F4 outcome")
+        loss = -100 * f4["recall_difference_qualified_minus_raw"]
+        openings = n1["raw_false_openings"], n1["qualified_false_openings"]
+        coverage = n1["raw_decision_coverage_pct"], n1["qualified_decision_coverage_pct"]
+        seconds = n1["eligible_reference_seconds"]
+
+        expected_hits = sum(by_run[run][0] for run in runs)
+        expected_seconds = sum(by_run[run][1] for run in runs)
+        require(n == 2 * len(runs) and hits == (expected_hits, 0) and isclose(loss, 100 * expected_hits / n),
+                f"{label}: F4 episode counts or paired detection loss differ from the paper")
+        require(openings == (2 * len(runs), 0) and coverage == (100, 0) and seconds == expected_seconds,
+                f"{label}: N1 false openings, decision coverage or eligible duration differ from the paper")
+        print(f"{label}: F4 {hits[0]}/{n} vs {hits[1]}/{n}; N1 false openings {openings[0]} vs {openings[1]}, "
+              f"coverage {coverage[0]:g}% vs {coverage[1]:g}%, {seconds:,} eligible service-seconds.")
+        return loss
+
+    print("IF, threshold alone vs threshold with abstention:")
+    for run in by_run:
+        compare(f"Run {run}", {run})
+    print("Descriptive post hoc leave-one-run-out analysis:")
+    losses = [compare(f"Omit run {run}", set(by_run) - {run}) for run in by_run]
+    print(f"F4 detection loss with abstention ranged from {min(losses):.1f} to {max(losses):.1f} percentage points.")
+
+
 def main():
     episodes, f4, alerts, rates = read_tables()
     verify_design(episodes, alerts)
     verify_summary(episodes, f4, ("resource_id", "model"), "all", f4_summary)
     verify_summary(alerts, rates, ("condition", "resource_id", "model"), "all_services", alert_summary)
-    # The paper reports this descriptive sensitivity check for the retrospectively reconciled backup.
-    def retained(rows):
-        return [r for r in rows if r["model"] == "if_score" and r["lot_index"] != "2"]
-
-    d = f4_summary(retained(episodes))
-    a = alert_summary([r for r in retained(alerts) if r["condition"] == N1])
-    observed = (d["episodes"], d["raw_detected"], d["qualified_detected"],
-                a["raw_false_openings"], a["qualified_false_openings"], a["eligible_reference_seconds"])
-    require(observed == (6, 4, 0, 6, 0, 1065), f"Post hoc run-2 exclusion differs from the paper: {observed}")
     print(f"Verified four CSV fingerprints and all {len(f4)} F4 and {len(rates)} alert summary rows.")
-    print("Excluding run 2 (IF): F4 detections 4/6 vs 0/6; N1 false openings 6 vs 0 in 1,065 service-seconds.")
+    verify_if_sensitivity(episodes, alerts)
 
 
 if __name__ == "__main__":

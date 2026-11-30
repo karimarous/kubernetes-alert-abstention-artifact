@@ -19,4 +19,17 @@ python -B crossed/verify.py
 
 The [verifier](verify.py) checks the four files against their [SHA-256 fingerprints](sha256.json) and recalculates both summary tables from the episode and run-by-service tables. The detailed tables are the starting point for public reproduction. The original probe logs and individual service-window scores remain in the study archive.
 
-Run 2 completed acquisition and export, but its inter-run backup missed its deadline. Its reconciled records come from the original registration. The verifier also reproduces the descriptive post hoc check excluding that run. For IF, the threshold alone then detected four of six deletions and opened six false alerts over 1,065 eligible N1 service-seconds. With abstention both counts were zero.
+## Descriptive post hoc sensitivity to individual runs
+
+For IF, the threshold alone detected 0/2, 0/2, 2/2 and 2/2 deletions in runs 1 through 4, respectively. With abstention, it detected 0/2 in each run. Each run contributed two N1 false openings at the threshold alone and zero with abstention. Run 2 completed acquisition and export, but its inter-run backup missed its deadline. Its reconciled records come from the original registration.
+
+The verifier repeats the comparison four times, omitting one entire crossed run at a time and retaining both target services in each remaining run. Detection loss is the fraction of F4 episodes detected at the threshold alone minus the fraction detected with abstention, in percentage points.
+
+| Omitted run | F4 detected, threshold alone | F4 detected, with abstention | Detection loss (points) | N1 eligible service-seconds |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 4/6 | 0/6 | 66.7 | 1,065 |
+| 2 | 4/6 | 0/6 | 66.7 | 1,065 |
+| 3 | 2/6 | 0/6 | 33.3 | 1,080 |
+| 4 | 2/6 | 0/6 | 33.3 | 1,065 |
+
+In each subset, N1 false openings fell from six to zero and decision coverage fell from 100% to 0% over eligible N1 time. The 33.3–66.7-point range describes how the observed detection loss varies with the run omitted. The four subsets overlap and reuse the same experimental records.
